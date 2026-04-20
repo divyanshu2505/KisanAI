@@ -39,13 +39,19 @@ router.post("/chat", async (req, res) => {
       return res.status(response.status).json(data);
     }
 
-    const chatSessions = await getCollection("chat_sessions");
-    await chatSessions.insertOne({
-      createdAt: new Date(),
-      model,
-      messageCount: Array.isArray(req.body.messages) ? req.body.messages.length : 0,
-      stopReason: data.stop_reason ?? null
-    });
+    // Log to MongoDB if available — don't let logging failures crash the response
+    try {
+      const chatSessions = await getCollection("chat_sessions");
+      await chatSessions.insertOne({
+        createdAt: new Date(),
+        model,
+        messageCount: Array.isArray(req.body.messages) ? req.body.messages.length : 0,
+        stopReason: data.stop_reason ?? null
+      });
+    } catch (dbError) {
+      // MongoDB not available — silently skip logging
+      console.warn("Chat log skipped (DB unavailable):", dbError.message ?? dbError);
+    }
 
     return res.json(data);
   } catch (error) {
