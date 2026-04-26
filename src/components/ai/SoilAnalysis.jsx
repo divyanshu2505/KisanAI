@@ -15,7 +15,7 @@ export function SoilAnalysis({ soilForm, latestSoilReport, loading, onChange, on
     <div className="soil-panel-body" id="soil-panel-body">
       {/* Crop selector */}
       <div className="soil-field">
-        <label htmlFor="soil-crop">Fasal / Crop</label>
+        <label htmlFor="soil-crop">Crop Type</label>
         <select
           id="soil-crop"
           name="crop"
@@ -23,7 +23,7 @@ export function SoilAnalysis({ soilForm, latestSoilReport, loading, onChange, on
           value={soilForm.crop}
           onChange={onChange}
         >
-          {["Gehu", "Sarson", "Chana", "Makka", "Dhaan", "Bajra"].map((c) => (
+          {["Wheat", "Mustard", "Chickpea", "Corn", "Paddy", "Pearl Millet"].map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
         </select>
@@ -56,7 +56,7 @@ export function SoilAnalysis({ soilForm, latestSoilReport, loading, onChange, on
         onClick={onAnalyze}
         disabled={loading}
       >
-        {loading ? "Analyze ho raha hai..." : "🧪 Soil Analyze Karo"}
+        {loading ? "Analyzing..." : "🧪 Analyze Soil"}
       </button>
 
       {/* Latest soil report */}

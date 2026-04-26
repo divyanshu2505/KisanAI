@@ -9,15 +9,15 @@ const DEFAULT_FARMER = {
   name: "Rakesh Yadav",
   location: "Charkhi Dadri, Haryana",
   farmSizeAcres: 6,
-  primaryCrops: ["Gehu", "Sarson"],
+  primaryCrops: ["Wheat", "Mustard"],
   irrigation: "drip + canal support"
 };
 
 const INITIAL_ZONES = [
-  { id: 1, name: "Zone 1 – North Gehu",  active: true,  moisture: 26, lastRun: "2 ghante pehle", schedule: "Subah 6 baje" },
-  { id: 2, name: "Zone 2 – West Gehu",   active: false, moisture: 19, lastRun: "Kal sham",        schedule: "Subah 7 baje" },
-  { id: 3, name: "Zone 3 – Sarson Plot", active: true,  moisture: 23, lastRun: "4 ghante pehle",  schedule: "Subah 5:30 baje" },
-  { id: 4, name: "Zone 4 – East Block",  active: false, moisture: 31, lastRun: "Kal subah",       schedule: "Sham 5 baje" }
+  { id: 1, name: "Zone 1 – North Wheat",  active: true,  moisture: 26, lastRun: "2 hours ago", schedule: "6:00 AM" },
+  { id: 2, name: "Zone 2 – West Wheat",   active: false, moisture: 19, lastRun: "Last evening",        schedule: "7:00 AM" },
+  { id: 3, name: "Zone 3 – Mustard Plot", active: true,  moisture: 23, lastRun: "4 hours ago",  schedule: "5:30 AM" },
+  { id: 4, name: "Zone 4 – East Block",  active: false, moisture: 31, lastRun: "Yesterday morning",       schedule: "5:00 PM" }
 ];
 
 // ── Read persisted dark mode from localStorage ─────────────────────────────

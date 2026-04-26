@@ -8,7 +8,7 @@ import { AIPrediction } from "../components/finance/AIPrediction.jsx";
 import { estimateYield } from "../agents/tools/yieldPredictor.js";
 
 const INCOME_CATEGORIES = [
-  { id: "mandi_sale",    emoji: "🌾", label: "Mandi Sale" },
+  { id: "mandi_sale",    emoji: "🌾", label: "Market Sale" },
   { id: "contract_farm", emoji: "📜", label: "Contract Farming" },
   { id: "subsidy",       emoji: "🏛️", label: "Govt Subsidy" },
   { id: "other_income",  emoji: "💵", label: "Other Income" }
@@ -26,7 +26,7 @@ export function FinanceScreen() {
   const [entryType, setEntryType] = useState("expense"); // "expense" | "income"
 
   const prediction = estimateYield({
-    crop: "Gehu", acreage: 6, soil_score: 74,
+    crop: "Wheat", acreage: 6, soil_score: 74,
     disease_risk: "medium", rainfall_forecast_mm: 16,
     irrigation_access: true, market_price: 2275, historical_yield: 18.5
   });
@@ -59,7 +59,7 @@ export function FinanceScreen() {
       <div className="screen-title-bar">
         <div>
           <h2 className="screen-title">Finance 💰</h2>
-          <p className="screen-subtitle">Income, kharcha aur AI harvest forecast</p>
+          <p className="screen-subtitle">Income, expenses and AI harvest forecast</p>
         </div>
         <span className={`badge ${netPositive ? "success" : "danger"}`}>
           {netPositive ? "✅ Profit" : "⚠️ Loss"}
@@ -103,7 +103,7 @@ export function FinanceScreen() {
       </div>
 
       {/* Add Entry Form */}
-      <p className="section-title"><span className="emoji">➕</span> Naya Entry Add Karo</p>
+      <p className="section-title"><span className="emoji">➕</span> Add New Entry</p>
       <div className="add-expense-card">
         {/* Type toggle */}
         <div style={{
@@ -119,12 +119,12 @@ export function FinanceScreen() {
               style={{
                 flex: 1, padding: "8px", border: "none", borderRadius: "8px",
                 fontWeight: "700", fontSize: "13px", cursor: "pointer",
-                background: entryType === t ? (t === "income" ? "var(--green-500)" : "var(--red-500)") : "transparent",
+                background: entryType === t ? (t === "income" ? "var(--green-500)" : "var(--red-400)") : "transparent",
                 color: entryType === t ? "white" : "var(--text-muted)",
                 transition: "all 0.18s ease"
               }}
             >
-              {t === "expense" ? "⬇️ Kharcha" : "⬆️ Aamdani"}
+              {t === "expense" ? "⬇️ Expense" : "⬆️ Income"}
             </button>
           ))}
         </div>
@@ -147,7 +147,7 @@ export function FinanceScreen() {
               id="expense-name"
               type="text"
               className="add-expense-input"
-              placeholder={entryType === "income" ? "Aamdani ka naam" : "Kharche ka naam"}
+              placeholder={entryType === "income" ? "Income name" : "Expense name"}
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               aria-label="Entry name"
@@ -169,7 +169,7 @@ export function FinanceScreen() {
               id="add-expense-btn"
               className="add-btn"
               style={{
-                background: entryType === "income" ? "var(--green-500)" : "var(--red-500)"
+                background: entryType === "income" ? "var(--green-500)" : "var(--red-400)"
               }}
             >
               + Add

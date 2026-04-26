@@ -12,8 +12,8 @@ export function IrrigationScreen() {
       {/* Title */}
       <div className="screen-title-bar">
         <div>
-          <h2 className="screen-title">Sinchai 💧</h2>
-          <p className="screen-subtitle">Zone control, water stats aur AI schedule</p>
+          <h2 className="screen-title">Irrigation 💧</h2>
+          <p className="screen-subtitle">Zone control, water stats and AI schedule</p>
         </div>
         <span className="badge success">{activeCount} zones on</span>
       </div>
@@ -27,8 +27,8 @@ export function IrrigationScreen() {
         <div>
           <div className="alert-title">AI Recommendation</div>
           <div className="alert-body">
-            Kal baarish ka chance hai — Zone 1 ko short cycle (30 min) par rakho.
-            Zone 2 ko aaj subah 40 min do kyunki moisture low hai (19%).
+            Rain expected tomorrow — keep Zone 1 on a short cycle (30 mins).
+            Give Zone 2 40 mins this morning as moisture is low (19%).
           </div>
         </div>
       </div>

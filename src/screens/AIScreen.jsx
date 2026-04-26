@@ -1,5 +1,5 @@
 // ── AIScreen ──────────────────────────────────────────────────────────────────
-// Full-height AI Sahayak screen with disease confidence banner + pinned compose
+// Full-height AI Assistant screen with disease confidence banner + pinned compose
 
 import { useState } from "react";
 import { AISahayakChat } from "../components/ai/AISahayak.jsx";
@@ -56,7 +56,7 @@ function DiseaseConfidenceBanner({ disease, confidence, onDismiss }) {
           border: "none", background: "none", fontSize: "16px",
           cursor: "pointer", color: "var(--text-muted)", lineHeight: 1
         }}
-        aria-label="Banner band karo"
+        aria-label="Close banner"
       >
         ✕
       </button>
@@ -76,9 +76,9 @@ export function AIScreen() {
       <div style={{ padding: "0 0 6px 0", flexShrink: 0 }}>
         <div className="screen-title-bar" style={{ padding: "0 0 0 0" }}>
           <div>
-            <h2 className="screen-title">AI Sahayak 🤖</h2>
+            <h2 className="screen-title">AI Assistant 🤖</h2>
             <p className="screen-subtitle">
-              Disease check, mandi bhav, soil analysis — sab ek jagah
+              Disease check, market prices, and soil analysis
             </p>
           </div>
           <span className="badge green-solid" style={{ flexShrink: 0 }}>Live</span>

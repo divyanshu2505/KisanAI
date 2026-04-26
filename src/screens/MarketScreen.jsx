@@ -3,7 +3,7 @@ import { getMandiPrice } from "../services/mandiService.js";
 import { MandiPrices } from "../components/market/MandiPrices.jsx";
 import { Marketplace } from "../components/market/Marketplace.jsx";
 
-const FEATURED_CROPS = ["Gehu", "Sarson", "Chana", "Makka"];
+const FEATURED_CROPS = ["Wheat", "Mustard", "Chickpea", "Corn"];
 
 export function MarketScreen() {
   const [prices, setPrices]   = useState([]);
@@ -24,7 +24,7 @@ export function MarketScreen() {
         );
         if (active) setPrices(results);
       } catch (err) {
-        if (active) setError("Mandi prices load nahi huye. Network check karo.");
+        if (active) setError("Failed to load market prices. Please check your network.");
       } finally {
         if (active) setLoading(false);
       }
@@ -39,14 +39,14 @@ export function MarketScreen() {
       {/* Title */}
       <div className="screen-title-bar">
         <div>
-          <h2 className="screen-title">Bazaar 🛒</h2>
-          <p className="screen-subtitle">Live mandi bhav aur farmer marketplace</p>
+          <h2 className="screen-title">Marketplace 🛒</h2>
+          <p className="screen-subtitle">Live market prices and farmer marketplace</p>
         </div>
-        <span className="badge success">Dadri Mandi</span>
+        <span className="badge success">Dadri Market</span>
       </div>
 
       {/* Mandi Prices Section */}
-      <p className="section-title"><span className="emoji">📈</span> Aaj ke Mandi Bhav</p>
+      <p className="section-title"><span className="emoji">📈</span> Today's Market Rates</p>
       <MandiPrices prices={prices} loading={loading} error={error} />
 
       <div className="divider" />

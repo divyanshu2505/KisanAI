@@ -4,29 +4,29 @@
 const CROPS = [
   {
     emoji: "🌾",
-    name: "Gehu (North plot)",
-    desc: "NDVI stable. South me yellow patch dikha — AI se confirm karo.",
+    name: "Wheat (North plot)",
+    desc: "NDVI stable. Yellow patch detected in South — confirm with AI.",
     badge: "warning",
     badgeText: "Medium risk"
   },
   {
     emoji: "🟡",
-    name: "Sarson (West block)",
-    desc: "Healthy hai. Pod formation acchi chal rahi hai.",
+    name: "Mustard (West block)",
+    desc: "Healthy. Pod formation is progressing well.",
     badge: "success",
     badgeText: "Healthy"
   },
   {
     emoji: "🍃",
     name: "Leaf Rust Check",
-    desc: "Kal raat humidity high thi. Photo bhejo confirm karne ke liye.",
+    desc: "High humidity last night. Send a photo to confirm.",
     badge: "warning",
-    badgeText: "Check karo"
+    badgeText: "Check required"
   },
   {
     emoji: "💧",
     name: "Irrigation Health",
-    desc: "Zone 2 moisture thoda low hai (19%). Auto-schedule active hai.",
+    desc: "Zone 2 moisture is slightly low (19%). Auto-schedule is active.",
     badge: "info",
     badgeText: "Monitor"
   }
@@ -34,7 +34,7 @@ const CROPS = [
 
 export function CropStatus() {
   return (
-    <div className="crop-status-grid" role="list" aria-label="Fasal status">
+    <div className="crop-status-grid" role="list" aria-label="Crop status">
       {CROPS.map((crop) => (
         <div key={crop.name} className="crop-card" role="listitem">
           <div className="crop-emoji" aria-hidden="true">{crop.emoji}</div>

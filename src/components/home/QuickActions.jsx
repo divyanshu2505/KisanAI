@@ -2,10 +2,10 @@
 // 4 shortcut buttons to navigate to other screens
 
 const ACTIONS = [
-  { emoji: "🤖", label: "AI Sahayak",  sub: "Disease check karo", tab: "ai" },
-  { emoji: "📈", label: "Mandi Bhav",  sub: "Live market prices",  tab: "market" },
-  { emoji: "💧", label: "Sinchai",     sub: "Zone control karo",   tab: "irrigation" },
-  { emoji: "💰", label: "Finance",     sub: "Expense add karo",    tab: "finance" }
+  { emoji: "🤖", label: "AI Assistant",  sub: "Check for diseases", tab: "ai" },
+  { emoji: "📈", label: "Market Prices", sub: "Live mandi rates",   tab: "market" },
+  { emoji: "💧", label: "Irrigation",    sub: "Manage zones",       tab: "irrigation" },
+  { emoji: "💰", label: "Finance",       sub: "Add expenses",       tab: "finance" }
 ];
 
 export function QuickActions({ onNavigate }) {

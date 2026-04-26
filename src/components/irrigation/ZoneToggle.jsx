@@ -5,10 +5,10 @@ export function ZoneToggle({ zone, onToggle }) {
   const moisturePct = Math.min(100, Math.max(0, zone.moisture));
 
   // Moisture color hint
-  let moistureLabel = "Achha";
+  let moistureLabel = "Optimal";
   let trendClass    = "up";
-  if (moisturePct < 20) { moistureLabel = "Low — pani chahiye!"; trendClass = "down"; }
-  else if (moisturePct < 25) { moistureLabel = "Thoda low"; trendClass = "neutral"; }
+  if (moisturePct < 20) { moistureLabel = "Low — Needs Water!"; trendClass = "down"; }
+  else if (moisturePct < 25) { moistureLabel = "Slightly Low"; trendClass = "neutral"; }
 
   return (
     <div className="zone-item">
@@ -50,7 +50,7 @@ export function ZoneToggle({ zone, onToggle }) {
           className={`ios-toggle ${zone.active ? "on" : ""}`}
           onClick={() => onToggle(zone.id)}
           aria-pressed={zone.active}
-          aria-label={`${zone.name} ${zone.active ? "band karo" : "chalu karo"}`}
+          aria-label={`${zone.active ? "Turn off" : "Turn on"} ${zone.name}`}
         />
       </div>
     </div>

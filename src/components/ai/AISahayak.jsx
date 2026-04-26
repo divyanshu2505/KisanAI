@@ -9,16 +9,16 @@ const TOOL_LABELS = {
   analyze_soil:    { label: "Soil Analysis",    emoji: "🧪" },
   get_weather:     { label: "Weather",          emoji: "🌦️" },
   predict_yield:   { label: "Yield Predict",    emoji: "📊" },
-  get_mandi_price: { label: "Mandi Price",      emoji: "💰" }
+  get_mandi_price: { label: "Market Price",     emoji: "💰" }
 };
 
 // ── Quick prompt chips ────────────────────────────────────────────────────────
 const QUICK_PROMPTS = [
-  "Gehu mein peele dhabbe kya hain?",
-  "Sarson ki disease check karo",
-  "Kal ka mausam batao",
-  "Mandi mein gehu bhav kya hai?",
-  "Fasal ki yield estimate karo"
+  "What are these yellow spots on my wheat?",
+  "Check my mustard crop for diseases",
+  "What's the weather forecast for tomorrow?",
+  "What are the current wheat prices in the market?",
+  "Estimate my crop yield for this season"
 ];
 
 // ── FileReader helper ─────────────────────────────────────────────────────────
@@ -44,15 +44,15 @@ function toolSummary(run) {
   if (run.name === "get_weather")
     return run.output?.summary ?? "Weather fetched";
   if (run.name === "predict_yield")
-    return `${run.output?.predicted_total_yield_quintal ?? "—"} quintal`;
+    return `${run.output?.predicted_total_yield_quintal ?? "—"} quintals`;
   if (run.name === "get_mandi_price")
-    return `Rs ${run.output?.pricePerUnitInr ?? "—"}/${run.output?.unit ?? "q"}`;
+    return `₹ ${run.output?.pricePerUnitInr ?? "—"}/${run.output?.unit ?? "q"}`;
   return JSON.stringify(run.output).slice(0, 50);
 }
 
 // ── Default soil form ─────────────────────────────────────────────────────────
 const DEFAULT_SOIL = {
-  crop: "Gehu", ph: "7.1", nitrogen: "52",
+  crop: "Wheat", ph: "7.1", nitrogen: "52",
   phosphorus: "28", potassium: "265", moisture: "24", organicMatter: "1.2"
 };
 
@@ -89,7 +89,7 @@ export function AISahayakChat() {
   // Send message handler
   async function handleSend(evt) {
     evt?.preventDefault();
-    const prompt = text.trim() || (imagePayload ? "Is photo ko dekhkar disease aur next steps batao." : "");
+    const prompt = text.trim() || (imagePayload ? "Analyze this photo for diseases and suggest next steps." : "");
     if (!prompt && !imagePayload) return;
     await askQuestion(prompt, {
       crop: soilForm.crop,
@@ -121,7 +121,7 @@ export function AISahayakChat() {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert("Aapka browser voice support nahi karta. Chrome use karein.");
+      alert("Your browser does not support voice input. Please use Google Chrome.");
       return;
     }
     if (recording) {
@@ -130,7 +130,7 @@ export function AISahayakChat() {
       return;
     }
     const rec = new SpeechRecognition();
-    rec.lang = "hi-IN";
+    rec.lang = "en-IN";
     rec.continuous = false;
     rec.interimResults = false;
     rec.onresult = (evt) => {
@@ -150,10 +150,10 @@ export function AISahayakChat() {
       <div className="tool-strip" aria-label="AI tool activity" aria-live="polite">
         {toolRuns.length === 0 && !loading && (
           <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>
-            Tool runs yahan dikhenge...
+            Tool activity will appear here...
           </span>
         )}
-        {loading && <span className="tool-chip running">⚙️ AI kaam kar raha hai...</span>}
+        {loading && <span className="tool-chip running">⚙️ AI is processing...</span>}
         {toolRuns.slice(-5).map((run) => {
           const info = TOOL_LABELS[run.name] ?? { label: run.name, emoji: "🔧" };
           return (
@@ -184,8 +184,8 @@ export function AISahayakChat() {
             style={{ alignSelf: "center", textAlign: "center", color: "var(--text-muted)" }}>
             <div style={{ fontSize: "32px" }}>🌾</div>
             <div style={{ marginTop: "8px", fontSize: "13px", lineHeight: "1.6" }}>
-              Namaste! Main Kisan AI Sahayak hoon.<br />
-              Sawaal poochhein ya upar ke quick buttons use karein.
+              Welcome! I am your AI Farming Assistant.<br />
+              Ask me a question or use the quick buttons above.
             </div>
           </div>
         )}
@@ -193,7 +193,7 @@ export function AISahayakChat() {
         {messages.map((msg) => (
           <div key={msg.id} className={`chat-bubble ${msg.role}`}>
             <div className="bubble-label">
-              {msg.role === "assistant" ? "🤖 AI Sahayak" : "👤 Aap"}
+              {msg.role === "assistant" ? "🤖 AI Assistant" : "👤 You"}
             </div>
             <div style={{ whiteSpace: "pre-wrap" }}>{msg.text}</div>
             {msg.imagePreview && (
@@ -205,7 +205,7 @@ export function AISahayakChat() {
         {/* Typing indicator */}
         {loading && (
           <div className="chat-bubble assistant">
-            <div className="bubble-label">🤖 AI Sahayak</div>
+            <div className="bubble-label">🤖 AI Assistant</div>
             <div className="typing-dots"><span /><span /><span /></div>
           </div>
         )}
@@ -219,7 +219,7 @@ export function AISahayakChat() {
           aria-expanded={soilOpen} aria-controls="soil-panel-body">
           <span>🧪 Soil Data (optional)</span>
           <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
-            {soilOpen ? "▲ Band karo" : "▼ Kholo"}
+            {soilOpen ? "▲ Hide" : "▼ Show"}
           </span>
         </button>
         {soilOpen && (
@@ -252,10 +252,10 @@ export function AISahayakChat() {
         <div className="compose-tools">
           <label className={`compose-tool-chip ${imagePayload ? "active" : ""}`} style={{ cursor: "pointer" }}>
             <input type="file" accept="image/*" hidden onChange={handleFile} />
-            📷 {imagePayload ? "Photo ready ✓" : "Photo Upload"}
+            📷 {imagePayload ? "Photo Ready ✓" : "Upload Photo"}
           </label>
           <button type="button" className="compose-tool-chip"
-            onClick={resetConversation} aria-label="Chat reset karo">
+            onClick={resetConversation} aria-label="Reset chat">
             🔄 Reset
           </button>
         </div>
@@ -266,7 +266,7 @@ export function AISahayakChat() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Apna sawaal likhein... (Enter se send)"
+            placeholder="Type your question... (Press Enter to send)"
             rows={1}
             aria-label="Chat message input"
           />
@@ -276,8 +276,8 @@ export function AISahayakChat() {
             id="ai-voice-btn"
             className={`voice-btn ${recording ? "recording" : ""}`}
             onClick={toggleVoice}
-            aria-label={recording ? "Recording band karo" : "Voice se likho"}
-            title={recording ? "Recording band karo" : "Bol ke send karo"}
+            aria-label={recording ? "Stop recording" : "Voice input"}
+            title={recording ? "Stop recording" : "Use voice input"}
           >
             {recording ? "🔴" : "🎤"}
           </button>

@@ -8,26 +8,26 @@ import { QuickActions } from "../components/home/QuickActions.jsx";
 const PRIORITIES = [
   {
     level: "high",
-    title: "North plot inspect karo",
-    desc: "Yellow spots wale patch ka close-up photo AI Sahayak me upload karo."
+    title: "Inspect North Plot",
+    desc: "Upload a close-up photo of the yellow spots to the AI Assistant."
   },
   {
     level: "medium",
-    title: "Spray reschedule karo",
-    desc: "Kal baarish ka chance hai — fungicide application dry window pe shift karo."
+    title: "Reschedule Spraying",
+    desc: "Rain expected tomorrow — shift fungicide application to a dry window."
   },
   {
     level: "low",
-    title: "Finance update karo",
-    desc: "Diesel aur labor cost entries aaj ki date ke saath add karo."
+    title: "Update Finances",
+    desc: "Add today's diesel and labor cost entries."
   }
 ];
 
 const FARM_PULSE = [
-  { emoji: "💧", label: "Soil Moisture",    value: "24%",       trend: "⬇️ Thoda low", trendType: "down" },
+  { emoji: "💧", label: "Soil Moisture",    value: "24%",       trend: "⬇️ Slightly low", trendType: "down" },
   { emoji: "🌡️", label: "Field Temp",       value: "28°C",      trend: "Normal range", trendType: "neutral" },
   { emoji: "💵", label: "Season Cash Flow", value: "₹1.82L",    trend: "⬆️ Positive",  trendType: "up" },
-  { emoji: "🚿", label: "Water Used Today", value: "18,400 L",  trend: "6% kam kal se", trendType: "up" }
+  { emoji: "🚿", label: "Water Used Today", value: "18,400 L",  trend: "6% less than yesterday", trendType: "up" }
 ];
 
 export function HomeScreen({ onNavigate }) {
@@ -36,8 +36,8 @@ export function HomeScreen({ onNavigate }) {
       {/* Screen Title */}
       <div className="screen-title-bar">
         <div>
-          <h2 className="screen-title">Namaste 🙏</h2>
-          <p className="screen-subtitle">Aaj ke fasal aur khet ka haal dekhein</p>
+          <h2 className="screen-title">Welcome Back 👋</h2>
+          <p className="screen-subtitle">Check your crop health and field conditions</p>
         </div>
         <span className="badge warning">2 alerts</span>
       </div>
@@ -46,7 +46,7 @@ export function HomeScreen({ onNavigate }) {
       <WeatherAlert />
 
       {/* Crop Status Cards */}
-      <p className="section-title"><span className="emoji">🌱</span> Fasal Status</p>
+      <p className="section-title"><span className="emoji">🌱</span> Crop Status</p>
       <CropStatus />
 
       {/* Quick Action Shortcuts */}
@@ -54,7 +54,7 @@ export function HomeScreen({ onNavigate }) {
       <QuickActions onNavigate={onNavigate} />
 
       {/* Today's Priority List */}
-      <p className="section-title"><span className="emoji">📋</span> Aaj ke Kaam</p>
+      <p className="section-title"><span className="emoji">📋</span> Today's Priorities</p>
       <ul className="priority-list" aria-label="Today's priorities">
         {PRIORITIES.map((item) => (
           <li key={item.title} className="priority-item">

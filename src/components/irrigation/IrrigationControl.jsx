@@ -12,7 +12,7 @@ export function IrrigationControl({ activeZoneCount, totalZones }) {
     <div>
       {/* Water usage gauge card */}
       <div className="water-gauge-card" style={{ marginBottom: "14px" }}>
-        <div className="water-gauge-title">💧 Aaj ka Pani Upyog</div>
+        <div className="water-gauge-title">💧 Today's Water Usage</div>
         <div className="water-gauge-value">{usageToday.toLocaleString("en-IN")} L</div>
         <div className="water-gauge-sub">Daily budget: {dailyBudget.toLocaleString("en-IN")} L</div>
 

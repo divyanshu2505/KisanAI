@@ -11,7 +11,7 @@ export function ExpenseList({ expenses = [], onDelete, getCategoryEmoji }) {
         border: "1px dashed var(--border)", marginBottom: "16px"
       }}>
         <div style={{ fontSize: "32px", marginBottom: "8px" }}>📭</div>
-        Abhi koi entry nahi hai. Upar se add karo!
+        No entries found. Add one above!
       </div>
     );
   }
@@ -38,7 +38,7 @@ export function ExpenseList({ expenses = [], onDelete, getCategoryEmoji }) {
             <div className="expense-info">
               <div className="expense-name">{item.name}</div>
               <div className="expense-date">
-                {isIncome ? "⬆️ Aamdani" : "⬇️ Kharcha"} &nbsp;·&nbsp; {item.date}
+                {isIncome ? "⬆️ Income" : "⬇️ Expense"} &nbsp;·&nbsp; {item.date}
               </div>
             </div>
 
@@ -56,7 +56,7 @@ export function ExpenseList({ expenses = [], onDelete, getCategoryEmoji }) {
               id={`delete-expense-${item.id}`}
               className="expense-delete"
               onClick={() => onDelete(item.id)}
-              aria-label={`${item.name} hatao`}
+              aria-label={`Remove ${item.name}`}
             >
               ✕
             </button>
